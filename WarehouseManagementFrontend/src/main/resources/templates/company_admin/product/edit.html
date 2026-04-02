@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{layout/layout :: content('Company Admin Edit Product', ~{this ::div})}">
+
+<div class="content-page">
+	<div class="container-fluid add-form-list">
+		<div class="row">
+			<div class="col-sm-12">
+				<div class="card">
+					<div class="card-header d-flex justify-content-between">
+						<div class="header-title">
+							<h4 class="card-title">Edit Product</h4>
+						</div>
+					</div>
+					<div class="card-body">
+						<form method="post" th:action="@{/company-admin/product/edit}" data-toggle="validator">
+							<div class="row">
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Name *</label>
+										<input th:field="${product.name}" type="text" class="form-control" placeholder="Enter Name"
+											data-errors="Please Enter Name." required>
+										<div class="help-block with-errors"></div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>SKU *</label>
+										<input th:field="${product.sku}" type="text" class="form-control" placeholder="Enter Code"
+											data-errors="Please Enter SKU." required>
+										<div class="help-block with-errors"></div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Barcode *</label>
+										<input th:field="${product.barcode}" type="text" class="form-control" placeholder="Enter Code"
+											data-errors="Please Enter Barcode." required>
+										<div class="help-block with-errors"></div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Category *</label>
+										<select th:field="${product.categoryId}" name="categoryId" class="selectpicker form-control" data-style="py-0">
+											<option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+										</select>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Cost Price *</label>
+										<input th:field="${product.costPrice}" type="text" class="form-control" placeholder="Enter Cost"
+											data-errors="Please Enter Cost Price." required>
+										<div class="help-block with-errors"></div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Sale Price *</label>
+										<input th:field="${product.salePrice}" type="text" class="form-control" placeholder="Enter Price"
+											data-errors="Please Enter Sale Price." required>
+										<div class="help-block with-errors"></div>
+									</div>
+								</div>
+							</div>
+							<button type="submit" class="btn btn-primary mr-2">Edit Product</button>
+							<button type="reset" class="btn btn-danger">Reset</button>
+							<input type="hidden" th:field="${product.id}">
+							<input type="hidden" th:field="${product.companyId}">
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Page end  -->
+	</div>
+</div>
+
+</html>

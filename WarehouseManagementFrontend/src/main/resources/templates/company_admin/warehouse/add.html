@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/layout :: content('Manager Warehouse Add', ~{this ::div})}">
+
+<div class="content-page">
+	<div class="container-fluid add-form-list">
+		<div class="row">
+			<div class="col-sm-12">
+				<div class="card">
+					<div class="card-header d-flex justify-content-between">
+						<div class="header-title">
+							<h4 class="card-title">Add Warehouse</h4>
+						</div>
+					</div>
+					<div class="card-body">
+						<form method="post" th:action="@{/company-admin/warehouse/add}" data-toggle="validator">
+							<div class="row">
+								<div class="col-md-12">
+									<div class="form-group">
+										<label>Warehouse Name *</label>
+										<input th:field="${warehouse.name}" type="text" class="form-control" placeholder="Enter Warehouse Name"
+											required>
+										<div class="help-block with-errors"></div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12">
+									<div class="form-group">
+										<label>Warehouse Code *</label>
+										<input th:field="${warehouse.code}" type="text" class="form-control" placeholder="Enter Warehouse Code"
+											required>
+										<div class="help-block with-errors"></div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12">
+									<div class="form-group">
+										<label>Warehouse Address *</label>
+										<input th:field="${warehouse.address}" type="text" class="form-control" placeholder="Enter Warehouse Address"
+											required>
+										<div class="help-block with-errors"></div>
+									</div>
+								</div>
+							</div>
+							<button type="submit" class="btn btn-primary mr-2">Add Warehouse</button>
+							<button type="reset" class="btn btn-danger">Reset</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Page end  -->
+	</div>
+</div>
+
+</html>

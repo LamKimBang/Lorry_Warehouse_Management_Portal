@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{layout/layout :: content('Company Admin Add Goods Issue', ~{this ::div})}">
+
+<div class="content-page">
+	<div class="container-fluid add-form-list">
+		<div class="row">
+			<div class="col-sm-12">
+				<div class="card">
+					<div class="card-header d-flex justify-content-between">
+						<div class="header-title">
+							<h4 class="card-title">Add Goods Issue</h4>
+						</div>
+					</div>
+					<div class="card-body">
+						<form method="post" th:action="@{/company-admin/goods-issue/add}" data-toggle="validator">
+							<div class="row">
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Issue Number *</label>
+										<input th:field="${goodsIssue.issueNumber}" type="text" class="form-control" placeholder="Enter Name"
+											data-errors="Please Enter Name." required>
+										<div class="help-block with-errors"></div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Warehouse *</label>
+										<select th:field="${goodsIssue.warehouseId}" name="categoryId" class="selectpicker form-control" data-style="py-0">
+											<option th:each="warehouse : ${warehouses}" th:value="${warehouse.id}" th:text="${warehouse.name}"></option>
+										</select>
+									</div>
+								</div>
+							</div>
+							<button type="submit" class="btn btn-primary mr-2">Add Goods Issue</button>
+							<button type="reset" class="btn btn-danger">Reset</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Page end  -->
+	</div>
+</div>
+
+</html>

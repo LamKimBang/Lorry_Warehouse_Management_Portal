@@ -1,0 +1,22 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Temp</title>
+</head>
+
+<body>
+
+	<table border="1">
+		<tr>
+			<th>Category</th>
+			<th>Company</th>
+		</tr>
+		<tr th:each="category : ${categories}">
+			<td th:text="${category.name}"></td>
+			<td th:text="${category.companyName}"></td>
+		</tr>
+	</table>
+
+</body>
+
+</html>
